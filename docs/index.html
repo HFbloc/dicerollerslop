@@ -1,3 +1,4 @@
+html
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -98,7 +99,7 @@
       font-size: 12px;
     }
 
-    input[type="text"], input[type="url"] {
+    input[type="text"], input[type="url"], select {
       font: inherit;
       background: var(--bg);
       color: var(--fg);
@@ -109,13 +110,30 @@
       width: 100%;
     }
 
-    input[type="text"]:focus, input[type="url"]:focus {
+    input[type="text"]:focus, input[type="url"]:focus, select:focus {
       border-color: var(--fg);
     }
 
     input[type="range"] {
       accent-color: var(--fg);
       cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--fg);
+      cursor: pointer;
+    }
+
+    a.ext-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 11px;
+      border-bottom: 1px dotted var(--muted);
+    }
+
+    a.ext-link:hover {
+      color: var(--fg);
+      border-bottom-color: var(--fg);
     }
 
     /* Top Bar */
@@ -573,7 +591,7 @@
     }
 
     .music-url-input {
-      width: 200px !important;
+      width: 185px !important;
       padding: 5px 8px !important;
       font-size: 12px !important;
     }
@@ -589,32 +607,38 @@
       height: 4px;
     }
 
-    /* Saved Tracks Popover */
-    .tracks-drawer {
+    /* Drawers (Tracks / Soundboard / ARG Image Flash) */
+    .drawer {
       position: absolute;
       bottom: 58px;
       right: 16px;
-      width: 340px;
+      width: 350px;
       max-width: calc(100vw - 32px);
-      max-height: 320px;
+      max-height: 440px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
       display: none;
       flex-direction: column;
-      z-index: 20;
+      z-index: 25;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
-    .tracks-drawer.open {
+    .drawer.wide {
+      width: 400px;
+    }
+
+    .drawer.open {
       display: flex;
     }
 
-    .tracks-drawer-head {
+    .drawer-head {
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -622,21 +646,36 @@
       font-weight: 600;
     }
 
-    .tracks-save-row {
+    .drawer-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drawer-row {
       padding: 8px 12px;
       border-bottom: 1px solid var(--border);
       display: flex;
       gap: 6px;
+      align-items: center;
     }
 
-    .tracks-save-row input {
+    .drawer-row input[type="text"],
+    .drawer-row input[type="url"],
+    .drawer-row select {
       padding: 5px 8px;
       font-size: 12px;
     }
 
-    .tracks-list {
+    .drawer-body {
       overflow-y: auto;
-      padding: 8px 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tracks-list {
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -679,6 +718,207 @@
       flex-shrink: 0;
     }
 
+    /* Soundboard Grid */
+    .sfx-section-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sfx-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .sfx-pad {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.12s ease, transform 0.06s ease;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .sfx-pad:hover {
+      border-color: var(--fg);
+    }
+
+    .sfx-pad:active {
+      transform: scale(0.97);
+    }
+
+    .sfx-pad-title {
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sfx-pad-del {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 3px;
+      border: none;
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .sfx-pad-del:hover {
+      color: var(--fg);
+    }
+
+    .sfx-results {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 170px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px;
+      background: var(--bg);
+    }
+
+    .sfx-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* ARG Flash Controls & Overlay */
+    .flash-form-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .flash-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .flash-preset-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+    }
+
+    .flash-preset-thumb {
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: #000;
+      flex-shrink: 0;
+    }
+
+    .flash-status-note {
+      font-size: 11px;
+      color: var(--muted);
+      min-height: 15px;
+    }
+
+    #flashOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #flashOverlay.active {
+      display: flex;
+    }
+
+    #flashOverlayImg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    #flashOverlayImg.cover {
+      object-fit: cover;
+    }
+
+    #flashOverlay.glitch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.06) 0px,
+        rgba(255, 255, 255, 0.06) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      animation: scanFlicker 0.09s steps(2) infinite;
+    }
+
+    #flashOverlay.glitch #flashOverlayImg {
+      animation: imgGlitch 0.14s steps(2) infinite;
+    }
+
+    @keyframes imgGlitch {
+      0% { transform: translate(0, 0) scale(1); filter: contrast(1.25) saturate(0.85); }
+      25% { transform: translate(-4px, 2px) scale(1.015); filter: contrast(1.5) invert(0.08); }
+      50% { transform: translate(4px, -2px) scale(1); filter: contrast(1.1); }
+      75% { transform: translate(-2px, -3px) scale(1.02); filter: contrast(1.6) brightness(1.15); }
+      100% { transform: translate(2px, 1px) scale(1); filter: contrast(1.25); }
+    }
+
+    @keyframes scanFlicker {
+      0% { opacity: 0.75; }
+      50% { opacity: 0.25; }
+      100% { opacity: 0.9; }
+    }
+
     /* Hidden media hosts */
     #ytHostWrap {
       position: fixed;
@@ -704,7 +944,7 @@
         flex-wrap: wrap;
       }
       .music-url-input {
-        width: 150px !important;
+        width: 140px !important;
       }
     }
 
@@ -725,6 +965,14 @@
 
       .log-list {
         max-height: 240px;
+      }
+
+      .drawer {
+        position: fixed;
+        bottom: 64px;
+        right: 12px;
+        left: 12px;
+        width: auto;
       }
     }
   </style>
@@ -750,7 +998,7 @@
 
       <div class="lobby-section">
         <h2>Host as DM</h2>
-        <p>Create a room, control d20 rolls, and share music.</p>
+        <p>Create a room, control d20 rolls, share music, SFX &amp; ARG flashes.</p>
         <button id="createRoomBtn" class="primary">Create Room</button>
       </div>
 
@@ -814,6 +1062,10 @@
               <button id="callAllBtn" class="primary sm">Call All</button>
               <button id="lockAllBtn" class="sm">Lock All</button>
             </div>
+            <div class="dm-btn-row">
+              <button id="openSfxBtn" class="sm">Soundboard</button>
+              <button id="openFlashBtn" class="sm">Image Flash</button>
+            </div>
           </div>
         </div>
 
@@ -842,17 +1094,153 @@
     </div>
 
     <!-- Saved Tracks Drawer (DM) -->
-    <div id="tracksDrawer" class="tracks-drawer">
-      <div class="tracks-drawer-head">
+    <div id="tracksDrawer" class="drawer">
+      <div class="drawer-head">
         <span>Saved Tracks</span>
         <button id="closeTracksBtn" class="sm">&times;</button>
       </div>
-      <div class="tracks-save-row">
+      <div class="drawer-row">
         <input id="saveTrackTitleInput" type="text" maxlength="36" placeholder="Label current track (e.g. Combat)" />
         <button id="saveTrackBtn" class="sm primary">Save</button>
       </div>
-      <div id="tracksList" class="tracks-list">
-        <div class="empty">No saved tracks yet.</div>
+      <div class="drawer-body">
+        <div id="tracksList" class="tracks-list">
+          <div class="empty">No saved tracks yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DM Soundboard Drawer -->
+    <div id="sfxDrawer" class="drawer wide">
+      <div class="drawer-head">
+        <span>Soundboard</span>
+        <div class="drawer-head-actions">
+          <a class="ext-link" href="https://www.myinstants.com/" target="_blank" rel="noopener">MyInstants ↗</a>
+          <button id="stopAllSfxBtn" class="sm">Stop SFX</button>
+          <button id="closeSfxBtn" class="sm">&times;</button>
+        </div>
+      </div>
+
+      <div class="drawer-row">
+        <input id="sfxSearchInput" type="text" placeholder="Search MyInstants or paste instant/MP3 URL..." autocomplete="off" />
+        <button id="sfxSearchBtn" class="sm primary">Go</button>
+        <button id="sfxTrendingBtn" class="sm" title="Browse trending MyInstants buttons">Hot</button>
+        <button id="sfxFileBtn" class="sm" title="Add local audio file (MP3/WAV/OGG)">File</button>
+        <input id="sfxFileInput" type="file" accept="audio/*" style="display:none;" />
+      </div>
+
+      <div class="drawer-body">
+        <div class="sfx-check-row">
+          <label class="check-label">
+            <input id="sfxPreviewOnlyChk" type="checkbox" />
+            <span>Preview locally only (don't broadcast)</span>
+          </label>
+          <span id="sfxStatusText"></span>
+        </div>
+
+        <div id="sfxSearchSection" style="display:none;">
+          <div class="sfx-section-label" style="margin-bottom:6px;">
+            <span id="sfxResultsLabel">MyInstants Results</span>
+            <button id="clearSfxResultsBtn" class="sm" style="padding:1px 6px; font-size:10px;">Hide</button>
+          </div>
+          <div id="sfxResultsList" class="sfx-results"></div>
+        </div>
+
+        <div>
+          <div class="sfx-section-label" style="margin-bottom:6px;">
+            <span>Pinned Soundboard</span>
+            <span id="sfxBoardCount" class="mono">0</span>
+          </div>
+          <div id="sfxBoardGrid" class="sfx-grid">
+            <div class="empty" style="grid-column: 1 / -1;">Search MyInstants, paste an instant/MP3 URL, or add a local audio file.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DM ARG Image Flash Drawer -->
+    <div id="flashDrawer" class="drawer wide">
+      <div class="drawer-head">
+        <span>ARG Image Flash</span>
+        <div class="drawer-head-actions">
+          <button id="clearFlashBtn" class="sm">Clear Screen</button>
+          <button id="closeFlashBtn" class="sm">&times;</button>
+        </div>
+      </div>
+
+      <div class="drawer-body">
+        <div class="flash-form-col">
+          <div>
+            <span class="field-label">Image URL or Local File</span>
+            <div style="display:flex; gap:6px;">
+              <input id="flashUrlInput" type="url" placeholder="https://... (png, jpg, gif, webp)" autocomplete="off" />
+              <button id="flashFileBtn" class="sm">File</button>
+              <input id="flashFileInput" type="file" accept="image/*" style="display:none;" />
+            </div>
+          </div>
+
+          <div class="flash-two-col">
+            <div>
+              <span class="field-label">Target</span>
+              <select id="flashTargetSelect">
+                <option value="all">All Players</option>
+              </select>
+            </div>
+            <div>
+              <span class="field-label">Duration</span>
+              <select id="flashDurationSelect">
+                <option value="150">0.15s (Subliminal)</option>
+                <option value="400" selected>0.4s (Jump)</option>
+                <option value="1200">1.2s (Quick)</option>
+                <option value="3000">3.0s (Brief)</option>
+                <option value="0">Hold (Until Cleared)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flash-two-col">
+            <div>
+              <span class="field-label">Framing</span>
+              <select id="flashFitSelect">
+                <option value="contain">Fit Centered</option>
+                <option value="cover">Full Cover</option>
+              </select>
+            </div>
+            <div>
+              <span class="field-label">Linked SFX (Optional)</span>
+              <select id="flashSfxSelect">
+                <option value="">None</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sfx-check-row">
+            <label class="check-label">
+              <input id="flashGlitchChk" type="checkbox" checked />
+              <span>Glitch / CRT flicker</span>
+            </label>
+            <label class="check-label">
+              <input id="flashPreviewDmChk" type="checkbox" />
+              <span>Flash DM too</span>
+            </label>
+          </div>
+
+          <div style="display:flex; gap:6px;">
+            <button id="flashTriggerBtn" class="primary" style="flex:1;">Flash Screen</button>
+            <button id="flashSavePresetBtn" class="sm">Save Preset</button>
+          </div>
+
+          <div id="flashStatusNote" class="flash-status-note"></div>
+        </div>
+
+        <div>
+          <div class="sfx-section-label" style="margin-bottom:6px;">
+            <span>Saved Image Presets</span>
+          </div>
+          <div id="flashPresetsList" class="tracks-list">
+            <div class="empty">No saved image presets yet.</div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -881,6 +1269,7 @@
           <button id="loadFileBtn" class="sm" title="Stream audio file from your PC">File</button>
           <input id="localFileInput" type="file" accept="audio/*" style="display:none;" />
           <button id="tracksBtn" class="sm">Tracks</button>
+          <button id="sfxBtn" class="sm">SFX</button>
         </div>
 
         <div class="volume-wrap">
@@ -890,6 +1279,11 @@
       </div>
     </footer>
   </main>
+
+  <!-- Fullscreen ARG Image Flash Overlay -->
+  <div id="flashOverlay" aria-hidden="true">
+    <img id="flashOverlayImg" alt="" />
+  </div>
 
   <!-- Hidden audio/video elements -->
   <div id="ytHostWrap"><div id="ytPlayerEl"></div></div>
@@ -903,6 +1297,10 @@
       const ICE_SERVERS = [
         { urls: "stun:stun.l.google.com:19302" },
         { urls: "stun:stun1.l.google.com:19302" }
+      ];
+      const MYINSTANTS_APIS = [
+        "https://myinstants-api.vercel.app",
+        "https://myinstants-api.page.gd"
       ];
 
       // Theme setup
@@ -943,6 +1341,8 @@
       const callLabelInput = document.getElementById("callLabelInput");
       const callAllBtn = document.getElementById("callAllBtn");
       const lockAllBtn = document.getElementById("lockAllBtn");
+      const openSfxBtn = document.getElementById("openSfxBtn");
+      const openFlashBtn = document.getElementById("openFlashBtn");
       const playersList = document.getElementById("playersList");
       const playerCount = document.getElementById("playerCount");
       const logList = document.getElementById("logList");
@@ -962,6 +1362,7 @@
       const loadFileBtn = document.getElementById("loadFileBtn");
       const localFileInput = document.getElementById("localFileInput");
       const tracksBtn = document.getElementById("tracksBtn");
+      const sfxBtn = document.getElementById("sfxBtn");
       const tracksDrawer = document.getElementById("tracksDrawer");
       const closeTracksBtn = document.getElementById("closeTracksBtn");
       const saveTrackTitleInput = document.getElementById("saveTrackTitleInput");
@@ -973,6 +1374,44 @@
       const urlAudioEl = document.getElementById("urlAudioEl");
       const localFileAudioEl = document.getElementById("localFileAudioEl");
       const remoteStreamAudioEl = document.getElementById("remoteStreamAudioEl");
+
+      // Soundboard DOM refs
+      const sfxDrawer = document.getElementById("sfxDrawer");
+      const closeSfxBtn = document.getElementById("closeSfxBtn");
+      const stopAllSfxBtn = document.getElementById("stopAllSfxBtn");
+      const sfxSearchInput = document.getElementById("sfxSearchInput");
+      const sfxSearchBtn = document.getElementById("sfxSearchBtn");
+      const sfxTrendingBtn = document.getElementById("sfxTrendingBtn");
+      const sfxFileBtn = document.getElementById("sfxFileBtn");
+      const sfxFileInput = document.getElementById("sfxFileInput");
+      const sfxPreviewOnlyChk = document.getElementById("sfxPreviewOnlyChk");
+      const sfxStatusText = document.getElementById("sfxStatusText");
+      const sfxSearchSection = document.getElementById("sfxSearchSection");
+      const sfxResultsLabel = document.getElementById("sfxResultsLabel");
+      const clearSfxResultsBtn = document.getElementById("clearSfxResultsBtn");
+      const sfxResultsList = document.getElementById("sfxResultsList");
+      const sfxBoardCount = document.getElementById("sfxBoardCount");
+      const sfxBoardGrid = document.getElementById("sfxBoardGrid");
+
+      // Image Flash DOM refs
+      const flashDrawer = document.getElementById("flashDrawer");
+      const closeFlashBtn = document.getElementById("closeFlashBtn");
+      const clearFlashBtn = document.getElementById("clearFlashBtn");
+      const flashUrlInput = document.getElementById("flashUrlInput");
+      const flashFileBtn = document.getElementById("flashFileBtn");
+      const flashFileInput = document.getElementById("flashFileInput");
+      const flashTargetSelect = document.getElementById("flashTargetSelect");
+      const flashDurationSelect = document.getElementById("flashDurationSelect");
+      const flashFitSelect = document.getElementById("flashFitSelect");
+      const flashSfxSelect = document.getElementById("flashSfxSelect");
+      const flashGlitchChk = document.getElementById("flashGlitchChk");
+      const flashPreviewDmChk = document.getElementById("flashPreviewDmChk");
+      const flashTriggerBtn = document.getElementById("flashTriggerBtn");
+      const flashSavePresetBtn = document.getElementById("flashSavePresetBtn");
+      const flashStatusNote = document.getElementById("flashStatusNote");
+      const flashPresetsList = document.getElementById("flashPresetsList");
+      const flashOverlay = document.getElementById("flashOverlay");
+      const flashOverlayImg = document.getElementById("flashOverlayImg");
 
       // Prefill saved player name and URL ?room=CODE
       playerNameInput.value = localStorage.getItem("d20_name") || "";
@@ -1018,7 +1457,7 @@
       let localGainNode = null;
       let streamDest = null;
       let currentObjectUrl = null;
-      let sessionFileTracks = []; // { id, title, mode: "stream", file }
+      let sessionFileTracks = [];
 
       let savedTracks = [];
       try {
@@ -1026,6 +1465,31 @@
         if (!Array.isArray(savedTracks)) savedTracks = [];
       } catch {
         savedTracks = [];
+      }
+
+      // Soundboard State
+      const activeSfxAudios = new Set();
+      let sfxSearchResults = [];
+      let sessionSfxItems = []; // large local SFX kept in session
+      let sfxBoard = [];
+      try {
+        sfxBoard = JSON.parse(localStorage.getItem("d20_sfx_board") || "[]");
+        if (!Array.isArray(sfxBoard)) sfxBoard = [];
+      } catch {
+        sfxBoard = [];
+      }
+
+      // Image Flash State
+      let flashTimer = null;
+      let loadedFlashDataUrl = ""; // when DM uploads local image
+      let loadedFlashLabel = "";
+      let sessionFlashPresets = [];
+      let flashPresets = [];
+      try {
+        flashPresets = JSON.parse(localStorage.getItem("d20_flash_presets") || "[]");
+        if (!Array.isArray(flashPresets)) flashPresets = [];
+      } catch {
+        flashPresets = [];
       }
 
       volumeSlider.value = String(localVolume);
@@ -1059,7 +1523,6 @@
             },
             onStateChange: (e) => {
               if (musicState.mode !== "youtube") return;
-              // Retrieve video title once loaded
               try {
                 const data = ytPlayer.getVideoData();
                 if (data && data.title && role === "dm" && musicState.title !== data.title) {
@@ -1069,7 +1532,6 @@
                 }
               } catch {}
 
-              // Handle loop when YT video ends (state 0)
               if (e.data === YT.PlayerState.ENDED) {
                 if (musicState.loop) {
                   ytPlayer.seekTo(0, true);
@@ -1082,7 +1544,6 @@
                 }
               }
 
-              // Hide autoplay prompt if playback started
               if (e.data === YT.PlayerState.PLAYING) {
                 enableAudioBtn.style.display = "none";
                 ytStatusNote = "";
@@ -1156,6 +1617,13 @@
         return null;
       }
 
+      function toggleDrawer(targetDrawer) {
+        const drawers = [tracksDrawer, sfxDrawer, flashDrawer];
+        const willOpen = !targetDrawer.classList.contains("open");
+        for (const d of drawers) d.classList.remove("open");
+        if (willOpen) targetDrawer.classList.add("open");
+      }
+
       function enterRoomUI(code, userRole) {
         role = userRole;
         roomCode = code;
@@ -1181,6 +1649,9 @@
           musicLoopBtn.style.display = "inline-block";
           musicSeek.disabled = false;
           renderTracksDrawer();
+          renderSfxBoard();
+          renderFlashPresets();
+          updateFlashTargetSelect();
         } else {
           dmPanel.style.display = "none";
           clearLogBtn.style.display = "none";
@@ -1192,12 +1663,35 @@
           musicLoopBtn.style.display = "none";
           musicSeek.disabled = true;
           tracksDrawer.classList.remove("open");
+          sfxDrawer.classList.remove("open");
+          flashDrawer.classList.remove("open");
           updatePlayerTurnUI();
         }
         updateMusicBarUI();
       }
 
+      function stopAllSfxLocal() {
+        for (const a of activeSfxAudios) {
+          try {
+            a.pause();
+            a.currentTime = 0;
+          } catch {}
+        }
+        activeSfxAudios.clear();
+      }
+
+      function clearFlashOverlay() {
+        if (flashTimer) {
+          clearTimeout(flashTimer);
+          flashTimer = null;
+        }
+        flashOverlay.classList.remove("active", "glitch");
+        flashOverlayImg.removeAttribute("src");
+      }
+
       function stopAllAudio() {
+        stopAllSfxLocal();
+
         urlAudioEl.pause();
         urlAudioEl.removeAttribute("src");
         urlAudioEl.load();
@@ -1225,6 +1719,7 @@
       function leaveRoom() {
         if (animTimer) clearInterval(animTimer);
         stopAllAudio();
+        clearFlashOverlay();
         if (peer) {
           peer.destroy();
           peer = null;
@@ -1254,6 +1749,8 @@
         copyLinkBtn.style.display = "none";
         leaveBtn.style.display = "none";
         tracksDrawer.classList.remove("open");
+        sfxDrawer.classList.remove("open");
+        flashDrawer.classList.remove("open");
         enableAudioBtn.style.display = "none";
         dieNumber.textContent = "20";
         rollCaption.textContent = "Waiting for first roll";
@@ -1325,6 +1822,11 @@
 
         remoteStreamAudioEl.volume = vol01;
         remoteStreamAudioEl.muted = localMuted;
+
+        for (const a of activeSfxAudios) {
+          a.volume = vol01;
+          a.muted = localMuted;
+        }
 
         if (localGainNode && audioCtx) {
           localGainNode.gain.setTargetAtTime(vol01, audioCtx.currentTime, 0.01);
@@ -1486,7 +1988,6 @@
           }
           applyLocalVolume();
           if (role === "player" && musicState.playing) {
-            // Check after short delay if YouTube autoplay was blocked
             setTimeout(() => {
               if (role === "player" && musicState.mode === "youtube" && musicState.playing && ytPlayer?.getPlayerState) {
                 const st = ytPlayer.getPlayerState();
@@ -1549,7 +2050,6 @@
         updateMusicBarUI();
       }
 
-      // Sync progress UI tick every 500ms
       setInterval(() => {
         if (!role || musicState.mode === "none" || isSeeking) return;
         let cur = 0;
@@ -1558,7 +2058,6 @@
           cur = getActiveCurrentTime();
           dur = getActiveDuration();
         } else {
-          // Player listening to DM stream: show approximate elapsed time when playing
           if (musicState.playing) {
             musicState.position = Math.min((musicState.position || 0) + 0.5, musicState.duration || Infinity);
           }
@@ -1606,7 +2105,6 @@
         enableAudioBtn.blur();
       });
 
-      // DM Music Controls
       function loadTrackFromInput(rawInput, customTitle) {
         if (role !== "dm") return;
         const input = rawInput.trim();
@@ -1627,7 +2125,6 @@
           return;
         }
 
-        // Direct audio URL
         let fallbackName = "Audio Track";
         try {
           const u = new URL(input);
@@ -1674,7 +2171,6 @@
         localFileAudioEl.src = currentObjectUrl;
         localFileAudioEl.loop = musicState.loop;
 
-        // Track in session list so DM can switch back during session
         if (!sessionFileTracks.some(t => t.title === file.name)) {
           sessionFileTracks.push({
             id: "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
@@ -1757,7 +2253,7 @@
 
       // Saved Tracks Drawer
       tracksBtn.addEventListener("click", () => {
-        tracksDrawer.classList.toggle("open");
+        toggleDrawer(tracksDrawer);
         tracksBtn.blur();
       });
       closeTracksBtn.addEventListener("click", () => {
@@ -1830,6 +2326,555 @@
       }
 
       // ========================
+      // DM SOUNDBOARD + MYINSTANTS
+      // ========================
+      sfxBtn.addEventListener("click", () => {
+        toggleDrawer(sfxDrawer);
+        sfxBtn.blur();
+      });
+      openSfxBtn.addEventListener("click", () => {
+        toggleDrawer(sfxDrawer);
+        openSfxBtn.blur();
+      });
+      closeSfxBtn.addEventListener("click", () => {
+        sfxDrawer.classList.remove("open");
+      });
+
+      function playSfxLocally(src) {
+        if (!src) return;
+        const audio = new Audio(src);
+        audio.volume = localMuted ? 0 : (localVolume / 100);
+        audio.muted = localMuted;
+        activeSfxAudios.add(audio);
+
+        const cleanup = () => activeSfxAudios.delete(audio);
+        audio.addEventListener("ended", cleanup);
+        audio.addEventListener("error", cleanup);
+
+        audio.play().catch(() => {
+          cleanup();
+          if (role === "player") {
+            enableAudioBtn.style.display = "inline-block";
+          }
+        });
+      }
+
+      function fireSfx(item) {
+        if (!item || !item.src) return;
+        playSfxLocally(item.src);
+        if (role === "dm" && !sfxPreviewOnlyChk.checked) {
+          broadcast({
+            type: "sfx_play",
+            src: item.src,
+            title: item.title || "SFX"
+          });
+        }
+      }
+
+      stopAllSfxBtn.addEventListener("click", () => {
+        stopAllSfxLocal();
+        if (role === "dm") {
+          broadcast({ type: "sfx_stop" });
+          sfxStatusText.textContent = "Stopped all SFX";
+        }
+        stopAllSfxBtn.blur();
+      });
+
+      async function fetchMyInstants(pathAndQuery) {
+        let lastErr = null;
+        for (const base of MYINSTANTS_APIS) {
+          try {
+            const res = await fetch(base + pathAndQuery);
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return await res.json();
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+        throw lastErr || new Error("MyInstants API unavailable");
+      }
+
+      function normalizeMyInstantsList(json) {
+        const arr = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
+        return arr
+          .map(item => ({
+            id: String(item.id || item.slug || Math.random().toString(36).slice(2)),
+            title: String(item.title || item.name || "Sound").trim(),
+            src: String(item.mp3 || item.sound || item.audio || "").trim(),
+            pageUrl: String(item.url || "").trim()
+          }))
+          .filter(x => x.src || x.id);
+      }
+
+      function extractMyInstantsSlug(urlStr) {
+        const m = urlStr.match(/myinstants\.com\/(?:[a-z]{2}\/)?instant\/([a-zA-Z0-9_-]+)/i);
+        return m ? m[1] : null;
+      }
+
+      function pinSfxItem(title, src, persist = true) {
+        const cleanTitle = (title || "Sound").trim().slice(0, 36);
+        const item = {
+          id: "sfx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
+          title: cleanTitle,
+          src
+        };
+        if (persist) {
+          sfxBoard.unshift(item);
+          if (sfxBoard.length > 48) sfxBoard.pop();
+          localStorage.setItem("d20_sfx_board", JSON.stringify(sfxBoard));
+        } else {
+          sessionSfxItems.unshift(item);
+        }
+        renderSfxBoard();
+        return item;
+      }
+
+      async function handleSfxQueryOrUrl() {
+        const q = sfxSearchInput.value.trim();
+        if (!q) return;
+
+        // Check if it's a direct URL or MyInstants instant page URL
+        if (/^https?:\/\//i.test(q)) {
+          const slug = extractMyInstantsSlug(q);
+          if (slug) {
+            sfxStatusText.textContent = "Resolving MyInstants link...";
+            try {
+              const json = await fetchMyInstants("/detail?id=" + encodeURIComponent(slug));
+              const d = json?.data || json;
+              const mp3 = d?.mp3 || d?.sound || d?.audio;
+              const title = d?.title || d?.name || slug;
+              if (!mp3) throw new Error("No MP3 found");
+              pinSfxItem(title, mp3, true);
+              sfxSearchInput.value = "";
+              sfxStatusText.textContent = `Pinned "${title}"`;
+            } catch {
+              sfxStatusText.textContent = "Could not resolve link — try searching by name.";
+            }
+            return;
+          }
+
+          // Direct audio URL
+          let name = "Custom SFX";
+          try {
+            const u = new URL(q);
+            const seg = u.pathname.split("/").filter(Boolean).pop();
+            if (seg) name = decodeURIComponent(seg).replace(/\.[a-z0-9]{2,4}$/i, "");
+          } catch {}
+          pinSfxItem(name, q, true);
+          sfxSearchInput.value = "";
+          sfxStatusText.textContent = `Pinned "${name}"`;
+          return;
+        }
+
+        // Otherwise search MyInstants
+        sfxStatusText.textContent = "Searching MyInstants...";
+        try {
+          const json = await fetchMyInstants("/search?q=" + encodeURIComponent(q));
+          sfxSearchResults = normalizeMyInstantsList(json);
+          sfxResultsLabel.textContent = `Results: "${q}" (${sfxSearchResults.length})`;
+          sfxSearchSection.style.display = "block";
+          sfxStatusText.textContent = sfxSearchResults.length ? "" : "No sounds found.";
+          renderSfxResults();
+        } catch {
+          sfxStatusText.textContent = "MyInstants search failed — paste a direct .mp3 URL or use File.";
+        }
+      }
+
+      sfxSearchBtn.addEventListener("click", handleSfxQueryOrUrl);
+      sfxSearchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleSfxQueryOrUrl();
+      });
+
+      sfxTrendingBtn.addEventListener("click", async () => {
+        sfxStatusText.textContent = "Loading trending...";
+        try {
+          const json = await fetchMyInstants("/trending");
+          sfxSearchResults = normalizeMyInstantsList(json);
+          sfxResultsLabel.textContent = `Trending MyInstants (${sfxSearchResults.length})`;
+          sfxSearchSection.style.display = "block";
+          sfxStatusText.textContent = "";
+          renderSfxResults();
+        } catch {
+          sfxStatusText.textContent = "Could not load trending sounds.";
+        }
+        sfxTrendingBtn.blur();
+      });
+
+      clearSfxResultsBtn.addEventListener("click", () => {
+        sfxSearchSection.style.display = "none";
+      });
+
+      sfxFileBtn.addEventListener("click", () => {
+        sfxFileInput.click();
+        sfxFileBtn.blur();
+      });
+
+      sfxFileInput.addEventListener("change", () => {
+        const file = sfxFileInput.files?.[0];
+        sfxFileInput.value = "";
+        if (!file) return;
+        if (file.size > 2.5 * 1024 * 1024) {
+          sfxStatusText.textContent = "File too large for P2P SFX (keep under 2.5 MB).";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || "");
+          const title = file.name.replace(/\.[a-z0-9]{2,5}$/i, "");
+          // Small files (< 180KB) persist in localStorage; larger stay in session
+          const canPersist = dataUrl.length < 240000;
+          pinSfxItem(title, dataUrl, canPersist);
+          sfxStatusText.textContent = canPersist
+            ? `Pinned "${title}"`
+            : `Pinned "${title}" (this session)`;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function renderSfxResults() {
+        if (sfxSearchResults.length === 0) {
+          sfxResultsList.innerHTML = `<div class="empty">No results found.</div>`;
+          return;
+        }
+        sfxResultsList.innerHTML = sfxSearchResults.map((r, idx) => `
+          <div class="track-row">
+            <div class="track-row-info">
+              <div class="track-row-title">${escapeHtml(r.title)}</div>
+            </div>
+            <div class="track-row-actions">
+              <button class="sm" onclick="previewSearchSfx(${idx})" title="Play on your speakers only">Test</button>
+              <button class="sm primary" onclick="fireSearchSfx(${idx})" title="Play for everyone">Play</button>
+              <button class="sm" onclick="pinSearchSfx(${idx})" title="Save to soundboard">+ Pin</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      async function resolveSearchResultSrc(r) {
+        if (r.src) return r.src;
+        if (r.id) {
+          const json = await fetchMyInstants("/detail?id=" + encodeURIComponent(r.id));
+          const d = json?.data || json;
+          r.src = String(d?.mp3 || d?.sound || "");
+          return r.src;
+        }
+        return "";
+      }
+
+      window.previewSearchSfx = async (idx) => {
+        const r = sfxSearchResults[idx];
+        if (!r) return;
+        const src = await resolveSearchResultSrc(r);
+        if (src) playSfxLocally(src);
+      };
+
+      window.fireSearchSfx = async (idx) => {
+        const r = sfxSearchResults[idx];
+        if (!r) return;
+        const src = await resolveSearchResultSrc(r);
+        if (src) fireSfx({ title: r.title, src });
+      };
+
+      window.pinSearchSfx = async (idx) => {
+        const r = sfxSearchResults[idx];
+        if (!r) return;
+        const src = await resolveSearchResultSrc(r);
+        if (src) {
+          pinSfxItem(r.title, src, true);
+          sfxStatusText.textContent = `Pinned "${r.title}"`;
+        }
+      };
+
+      function getAllSfxBoardItems() {
+        return [...sessionSfxItems, ...sfxBoard];
+      }
+
+      window.triggerPinnedSfx = (id) => {
+        const item = getAllSfxBoardItems().find(x => x.id === id);
+        if (item) fireSfx(item);
+      };
+
+      window.deletePinnedSfx = (ev, id) => {
+        ev.stopPropagation();
+        sfxBoard = sfxBoard.filter(x => x.id !== id);
+        sessionSfxItems = sessionSfxItems.filter(x => x.id !== id);
+        localStorage.setItem("d20_sfx_board", JSON.stringify(sfxBoard));
+        renderSfxBoard();
+      };
+
+      function renderSfxBoard() {
+        const items = getAllSfxBoardItems();
+        sfxBoardCount.textContent = String(items.length);
+
+        // Keep Flash drawer's Linked SFX dropdown in sync
+        const prevLinked = flashSfxSelect.value;
+        flashSfxSelect.innerHTML = `<option value="">None</option>` + items.map(i =>
+          `<option value="${escapeHtml(i.id)}">${escapeHtml(i.title)}</option>`
+        ).join("");
+        if (items.some(i => i.id === prevLinked)) {
+          flashSfxSelect.value = prevLinked;
+        }
+
+        if (items.length === 0) {
+          sfxBoardGrid.innerHTML = `<div class="empty" style="grid-column: 1 / -1;">Search MyInstants, paste an instant/MP3 URL, or add a local audio file.</div>`;
+          return;
+        }
+
+        sfxBoardGrid.innerHTML = items.map(item => `
+          <div class="sfx-pad" onclick="triggerPinnedSfx('${escapeHtml(item.id)}')" title="${escapeHtml(item.title)}">
+            <span class="sfx-pad-title">${escapeHtml(item.title)}</span>
+            <button class="sfx-pad-del" onclick="deletePinnedSfx(event, '${escapeHtml(item.id)}')" title="Remove">&times;</button>
+          </div>
+        `).join("");
+      }
+
+      // ========================
+      // ARG IMAGE FLASH
+      // ========================
+      openFlashBtn.addEventListener("click", () => {
+        toggleDrawer(flashDrawer);
+        openFlashBtn.blur();
+      });
+      closeFlashBtn.addEventListener("click", () => {
+        flashDrawer.classList.remove("open");
+      });
+
+      function showFlashOnScreen({ src, durationMs, glitch, fit }) {
+        if (!src) return;
+        clearFlashOverlay();
+        flashOverlayImg.classList.toggle("cover", fit === "cover");
+        flashOverlay.classList.toggle("glitch", Boolean(glitch));
+        flashOverlayImg.src = src;
+        flashOverlay.classList.add("active");
+
+        if (durationMs > 0) {
+          flashTimer = setTimeout(() => {
+            clearFlashOverlay();
+          }, durationMs);
+        }
+      }
+
+      // Emergency Escape key clears a held flash overlay
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && flashOverlay.classList.contains("active")) {
+          clearFlashOverlay();
+        }
+      });
+
+      function updateFlashTargetSelect() {
+        if (role !== "dm") return;
+        const prev = flashTargetSelect.value;
+        const opts = [`<option value="all">All Players</option>`];
+        for (const p of players.values()) {
+          opts.push(`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`);
+        }
+        flashTargetSelect.innerHTML = opts.join("");
+        if (prev === "all" || players.has(prev)) {
+          flashTargetSelect.value = prev;
+        }
+      }
+
+      flashFileBtn.addEventListener("click", () => {
+        flashFileInput.click();
+        flashFileBtn.blur();
+      });
+
+      flashFileInput.addEventListener("change", () => {
+        const file = flashFileInput.files?.[0];
+        flashFileInput.value = "";
+        if (!file) return;
+
+        const isGif = file.type === "image/gif";
+        if (isGif && file.size > 1.8 * 1024 * 1024) {
+          flashStatusNote.textContent = "GIF too large (keep under 1.8 MB).";
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const rawUrl = String(reader.result || "");
+          // Keep small images or GIFs untouched; downscale oversized PNG/JPG so PeerJS sends instantly
+          if (isGif || rawUrl.length < 450000) {
+            loadedFlashDataUrl = rawUrl;
+            loadedFlashLabel = file.name.replace(/\.[a-z0-9]{2,5}$/i, "");
+            flashUrlInput.value = `[Local File: ${file.name}]`;
+            flashStatusNote.textContent = "Local image ready.";
+            return;
+          }
+
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1400;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const scale = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * scale);
+              h = Math.round(h * scale);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            loadedFlashDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+            loadedFlashLabel = file.name.replace(/\.[a-z0-9]{2,5}$/i, "");
+            flashUrlInput.value = `[Local File: ${file.name}]`;
+            flashStatusNote.textContent = "Local image compressed & ready.";
+          };
+          img.src = rawUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      flashUrlInput.addEventListener("input", () => {
+        if (!flashUrlInput.value.startsWith("[Local File:")) {
+          loadedFlashDataUrl = "";
+          loadedFlashLabel = "";
+        }
+      });
+
+      function getCurrentFlashSrc() {
+        const val = flashUrlInput.value.trim();
+        if (val.startsWith("[Local File:") && loadedFlashDataUrl) {
+          return { src: loadedFlashDataUrl, label: loadedFlashLabel || "Image" };
+        }
+        if (!val) return null;
+        let label = "Image";
+        try {
+          const u = new URL(val);
+          const part = u.pathname.split("/").filter(Boolean).pop();
+          if (part) label = decodeURIComponent(part).slice(0, 28);
+        } catch {}
+        return { src: val, label };
+      }
+
+      function sendFlashPayload(src) {
+        if (role !== "dm" || !src) return;
+        const target = flashTargetSelect.value;
+        const durationMs = Number(flashDurationSelect.value);
+        const fit = flashFitSelect.value;
+        const glitch = flashGlitchChk.checked;
+        const linkedSfxId = flashSfxSelect.value;
+
+        const payload = {
+          type: "image_flash",
+          src,
+          durationMs,
+          fit,
+          glitch
+        };
+
+        if (target === "all") {
+          broadcast(payload);
+        } else {
+          const p = players.get(target);
+          if (p && p.conn && p.conn.open) {
+            p.conn.send(payload);
+          }
+        }
+
+        // Trigger optional linked SFX simultaneously
+        if (linkedSfxId) {
+          const sfxItem = getAllSfxBoardItems().find(x => x.id === linkedSfxId);
+          if (sfxItem) {
+            playSfxLocally(sfxItem.src);
+            if (target === "all") {
+              broadcast({ type: "sfx_play", src: sfxItem.src, title: sfxItem.title });
+            } else {
+              const p = players.get(target);
+              if (p && p.conn && p.conn.open) {
+                p.conn.send({ type: "sfx_play", src: sfxItem.src, title: sfxItem.title });
+              }
+            }
+          }
+        }
+
+        if (flashPreviewDmChk.checked) {
+          showFlashOnScreen(payload);
+        }
+
+        const targetName = target === "all" ? "all players" : (players.get(target)?.name || "player");
+        const durText = durationMs === 0 ? "Hold" : `${durationMs}ms`;
+        flashStatusNote.textContent = `Flashed ${targetName} (${durText}).`;
+      }
+
+      flashTriggerBtn.addEventListener("click", () => {
+        const picked = getCurrentFlashSrc();
+        if (!picked) {
+          flashStatusNote.textContent = "Paste an image URL or upload a file first.";
+          return;
+        }
+        sendFlashPayload(picked.src);
+        flashTriggerBtn.blur();
+      });
+
+      clearFlashBtn.addEventListener("click", () => {
+        clearFlashOverlay();
+        if (role === "dm") {
+          broadcast({ type: "image_clear" });
+          flashStatusNote.textContent = "Cleared player screens.";
+        }
+        clearFlashBtn.blur();
+      });
+
+      flashSavePresetBtn.addEventListener("click", () => {
+        const picked = getCurrentFlashSrc();
+        if (!picked) {
+          flashStatusNote.textContent = "Enter an image URL or pick a file to save.";
+          return;
+        }
+        const customName = prompt("Label for this ARG image preset:", picked.label) || picked.label;
+        const item = {
+          id: "img-" + Date.now(),
+          title: customName.trim().slice(0, 32) || "Image",
+          src: picked.src
+        };
+        const isSmall = item.src.length < 180000;
+        if (isSmall) {
+          flashPresets.unshift(item);
+          if (flashPresets.length > 24) flashPresets.pop();
+          localStorage.setItem("d20_flash_presets", JSON.stringify(flashPresets));
+        } else {
+          sessionFlashPresets.unshift(item);
+        }
+        renderFlashPresets();
+        flashStatusNote.textContent = isSmall ? "Preset saved." : "Saved for this session.";
+      });
+
+      window.fireFlashPreset = (id) => {
+        const item = [...sessionFlashPresets, ...flashPresets].find(x => x.id === id);
+        if (item) sendFlashPayload(item.src);
+      };
+
+      window.deleteFlashPreset = (id) => {
+        flashPresets = flashPresets.filter(x => x.id !== id);
+        sessionFlashPresets = sessionFlashPresets.filter(x => x.id !== id);
+        localStorage.setItem("d20_flash_presets", JSON.stringify(flashPresets));
+        renderFlashPresets();
+      };
+
+      function renderFlashPresets() {
+        const all = [...sessionFlashPresets, ...flashPresets];
+        if (all.length === 0) {
+          flashPresetsList.innerHTML = `<div class="empty">No saved image presets yet.</div>`;
+          return;
+        }
+        flashPresetsList.innerHTML = all.map(p => `
+          <div class="flash-preset-row">
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+              <img class="flash-preset-thumb" src="${escapeHtml(p.src)}" alt="" />
+              <span class="track-row-title">${escapeHtml(p.title)}</span>
+            </div>
+            <div class="track-row-actions">
+              <button class="sm primary" onclick="fireFlashPreset('${escapeHtml(p.id)}')">Flash</button>
+              <button class="sm" onclick="deleteFlashPreset('${escapeHtml(p.id)}')">&times;</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // ========================
       // DM HOST LOGIC
       // ========================
       function getPublicPlayers() {
@@ -1854,6 +2899,7 @@
         publicPlayers = getPublicPlayers();
         renderPlayers();
         renderLog();
+        updateFlashTargetSelect();
         broadcast({
           type: "state_sync",
           players: publicPlayers,
@@ -2104,7 +3150,6 @@
 
         peer = new Peer(undefined, { config: { iceServers: ICE_SERVERS } });
 
-        // Handle incoming WebRTC audio stream from DM (for local files)
         peer.on("call", (call) => {
           call.answer();
           call.on("stream", (remoteStream) => {
@@ -2152,6 +3197,22 @@
 
             if (msg.type === "music_sync" && msg.music) {
               applyMusicStateToElements(msg.music);
+            }
+
+            if (msg.type === "sfx_play" && msg.src) {
+              playSfxLocally(msg.src);
+            }
+
+            if (msg.type === "sfx_stop") {
+              stopAllSfxLocal();
+            }
+
+            if (msg.type === "image_flash" && msg.src) {
+              showFlashOnScreen(msg);
+            }
+
+            if (msg.type === "image_clear") {
+              clearFlashOverlay();
             }
 
             if (msg.type === "roll_result") {
@@ -2212,7 +3273,7 @@
       });
       document.addEventListener("keydown", (e) => {
         const tag = document.activeElement?.tagName;
-        if (e.code === "Space" && role === "player" && myCanRoll && tag !== "INPUT" && tag !== "TEXTAREA") {
+        if (e.code === "Space" && role === "player" && myCanRoll && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
           e.preventDefault();
           triggerPlayerRoll();
         }
